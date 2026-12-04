@@ -1,0 +1,1 @@
+const r=require('express').Router();const c=require('../controllers/authController');const {verificarToken}=require('../middlewares/authMiddleware');r.post('/register',c.register);r.post('/login',c.login);r.get('/me',verificarToken,c.me);module.exports=r;

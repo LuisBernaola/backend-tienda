@@ -1,0 +1,10 @@
+const r=require('express').Router();const c=require('../controllers/carritoController');const {opcionalToken,verificarToken,soloPersonal}=require('../middlewares/authMiddleware');
+r.get('/compras/admin',verificarToken,soloPersonal,c.compras);
+r.get('/compras/mis-pedidos',verificarToken,c.misPedidos);
+r.post('/',opcionalToken,c.crear);
+r.get('/:id',opcionalToken,c.obtener);
+r.post('/:id/items',c.agregar);
+r.put('/:id/items/:itemId',c.actualizar);
+r.delete('/:id/items/:itemId',c.quitar);
+r.post('/:id/confirmar',opcionalToken,c.confirmar);
+module.exports=r;

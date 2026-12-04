@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log
+uploads/*
+!uploads/.gitkeep
+```[cite: 12]
+
+3. Asegúrate también de tener la carpeta `uploads` con un archivo `.gitkeep` adentro (si `uploads` está vacía y solo tiene `.gitkeep`, Git conservará la estructura de la carpeta sin subir imágenes de prueba). Guarda todos los cambios (`Ctrl + S`).
+
+---
+
+### Siguiente punto: Fase 1 — Punto 4 (Subir `backend-tienda` a GitHub)
+
+Cuando ya tengas `.gitignore` guardado, en una terminal abierta dentro de `backend-tienda` ejecuta estos comandos en orden:
+
+```bash
+git --version
+git init
+git add .
+git status
+git commit -m "Primera version del backend carrito de compras"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/backend-tienda.git
+git push -u origin main
